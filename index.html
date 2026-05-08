@@ -1,0 +1,331 @@
+// CARA AGAR WEBSITE BISA LANGSUNG DIAKSES SISWA
+// 1. Buka https://vercel.com
+// 2. Login menggunakan akun Gmail
+// 3. Upload file website ini ke Vercel
+// 4. Klik Deploy
+// 5. Website otomatis online dan mendapatkan link
+// 6. Link bisa dibagikan ke siswa melalui WhatsApp
+// 7. Website dapat dibuka di HP Android, iPhone, Laptop, maupun PC
+//
+// REKOMENDASI MODE KUNCI LAYAR:
+// Android : gunakan aplikasi Safe Exam Browser / Kiosk Browser Lockdown
+// PC/Laptop : gunakan Safe Exam Browser
+//
+// FITUR WEBSITE:
+// - Responsive Mobile & Desktop
+// - Jadwal otomatis aktif sesuai jam
+// - Tombol ujian terkunci sebelum waktu dimulai
+// - Fullscreen mode saat ujian
+// - Input nama manual siswa
+// - Integrasi Google Forms
+//
+export default function UjianMadrasahMTs() {
+  const jadwal = [
+    {
+      hari: "Sabtu, 9 Mei 2026",
+      mapel: "IPS",
+      jam: "07.30 — 09.30",
+      mulai: "2026-05-09T07:30:00+07:00",
+      selesai: "2026-05-09T09:30:00+07:00",
+      link: "https://forms.gle/3GMXZX6WFs6384UFA",
+      warna: "from-emerald-500 to-green-700",
+    },
+    {
+      hari: "Sabtu, 9 Mei 2026",
+      mapel: "Bahasa Jawa",
+      jam: "10.00 — 11.30",
+      mulai: "2026-05-09T10:00:00+07:00",
+      selesai: "2026-05-09T11:30:00+07:00",
+      link: "https://forms.gle/AVCZjCxcDX3uj5ME6",
+      warna: "from-orange-500 to-red-600",
+    },
+    {
+      hari: "Senin, 11 Mei 2026",
+      mapel: "Bahasa Arab",
+      jam: "07.30 — 09.30",
+      mulai: "2026-05-11T07:30:00+07:00",
+      selesai: "2026-05-11T09:30:00+07:00",
+      link: "https://forms.gle/4tDKZuwfQWuBoN3r6",
+      warna: "from-blue-500 to-indigo-700",
+    },
+    {
+      hari: "Senin, 11 Mei 2026",
+      mapel: "Informatika",
+      jam: "10.00 — 11.30",
+      mulai: "2026-05-11T10:00:00+07:00",
+      selesai: "2026-05-11T11:30:00+07:00",
+      link: "https://forms.gle/KhYTuq6zCLorENVu7",
+      warna: "from-purple-500 to-fuchsia-700",
+    },
+  ];
+
+  const sekarang = new Date();
+
+  const getStatus = (mulai, selesai) => {
+    const now = sekarang.getTime();
+    const start = new Date(mulai).getTime();
+    const end = new Date(selesai).getTime();
+
+    if (now < start) {
+      return {
+        text: "Belum Dibuka",
+        color: "bg-yellow-500",
+        aktif: false,
+      };
+    }
+
+    if (now >= start && now <= end) {
+      return {
+        text: "Sedang Berlangsung",
+        color: "bg-green-600",
+        aktif: true,
+      };
+    }
+
+    return {
+      text: "Sesi Selesai",
+      color: "bg-red-600",
+      aktif: false,
+    };
+  };
+
+  const mulaiUjian = (link) => {
+    document.documentElement.requestFullscreen?.();
+
+    const newWindow = window.open(link, "_blank");
+
+    if (newWindow) {
+      newWindow.focus();
+    }
+
+    alert(
+      "Mode fokus ujian diaktifkan. Jangan membuka tab lain selama ujian berlangsung."
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white font-sans">
+      <header className="relative overflow-hidden border-b border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top,white,transparent_60%)]"></div>
+
+        <div className="relative max-w-7xl mx-auto px-5 py-14 lg:py-20">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 text-sm mb-5">
+                UJIAN MADRASAH ONLINE 2025 / 2026
+              </div>
+
+              <h1 className="text-4xl lg:text-6xl font-black leading-tight">
+                Ujian Madrasah
+                <span className="block text-emerald-400 mt-2">
+                  MTs Nurul Huda Pagedongan
+                </span>
+              </h1>
+
+              <p className="mt-6 text-slate-300 text-lg leading-relaxed max-w-2xl">
+                Platform ujian berbasis online yang modern, responsif, dan nyaman
+                digunakan melalui HP maupun PC. Sistem dibuat dengan tampilan
+                profesional, mode fokus ujian, jadwal otomatis, dan akses soal
+                sesuai sesi yang telah ditentukan.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4">
+                  <div className="text-2xl font-bold text-emerald-400">2</div>
+                  <div className="text-sm text-slate-400">Hari Ujian</div>
+                </div>
+
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4">
+                  <div className="text-2xl font-bold text-cyan-400">4</div>
+                  <div className="text-sm text-slate-400">Mata Pelajaran</div>
+                </div>
+
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4">
+                  <div className="text-2xl font-bold text-yellow-400">IX</div>
+                  <div className="text-sm text-slate-400">Kelas Ujian</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-7 shadow-2xl">
+              <h2 className="text-2xl font-bold mb-6 text-center">
+                Identitas Peserta
+              </h2>
+
+              <div className="space-y-5">
+                <div>
+                  <label className="block mb-2 text-slate-300 text-sm">
+                    Nama Lengkap
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Tulis nama lengkap..."
+                    className="w-full rounded-2xl bg-slate-900 border border-slate-700 px-4 py-4 outline-none focus:border-emerald-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block mb-2 text-slate-300 text-sm">
+                    Kelas
+                  </label>
+                  <select className="w-full rounded-2xl bg-slate-900 border border-slate-700 px-4 py-4 outline-none focus:border-emerald-500">
+                    <option>IX A</option>
+                    <option>IX B</option>
+                    <option>IX C</option>
+                  </select>
+                </div>
+
+                <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-4 text-sm text-emerald-200 leading-relaxed">
+                  Pastikan nama ditulis dengan benar sebelum memulai ujian.
+                  Sistem hanya akan membuka soal sesuai jadwal yang aktif.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-5 py-12">
+        <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
+          <div>
+            <h2 className="text-3xl font-bold">Jadwal Ujian</h2>
+            <p className="text-slate-400 mt-2">
+              Link soal otomatis aktif sesuai jam sesi ujian.
+            </p>
+          </div>
+
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl px-5 py-4 text-sm">
+            <span className="text-slate-400">Mode:</span>{" "}
+            <span className="text-emerald-400 font-semibold">
+              Fullscreen Focus Exam
+            </span>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {jadwal.map((item, index) => {
+            const status = getStatus(item.mulai, item.selesai);
+
+            return (
+              <div
+                key={index}
+                className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl"
+              >
+                <div
+                  className={`h-2 bg-gradient-to-r ${item.warna}`}
+                ></div>
+
+                <div className="p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <div className="text-slate-400 text-sm mb-2">
+                        {item.hari}
+                      </div>
+
+                      <h3 className="text-3xl font-black mb-2">
+                        {item.mapel}
+                      </h3>
+
+                      <div className="text-lg text-emerald-400 font-semibold">
+                        {item.jam}
+                      </div>
+                    </div>
+
+                    <div
+                      className={`${status.color} text-white text-xs px-4 py-2 rounded-full font-semibold whitespace-nowrap`}
+                    >
+                      {status.text}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 space-y-3 text-sm text-slate-300">
+                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                      <span>Perangkat</span>
+                      <span className="font-semibold">HP & PC</span>
+                    </div>
+
+                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                      <span>Sistem</span>
+                      <span className="font-semibold">Google Forms</span>
+                    </div>
+
+                    <div className="flex items-center justify-between pb-2">
+                      <span>Mode Ujian</span>
+                      <span className="font-semibold text-emerald-400">
+                        Fokus Fullscreen
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    disabled={!status.aktif}
+                    onClick={() => mulaiUjian(item.link)}
+                    className={`w-full mt-7 py-4 rounded-2xl font-bold text-lg transition-all duration-300 ${
+                      status.aktif
+                        ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950"
+                        : "bg-slate-800 text-slate-500 cursor-not-allowed"
+                    }`}
+                  >
+                    {status.aktif
+                      ? "Mulai Ujian"
+                      : "Menunggu Jadwal"}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <section className="mt-14 grid lg:grid-cols-3 gap-6">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6">
+            <div className="text-emerald-400 text-xl font-bold mb-3">
+              Tampilan Modern
+            </div>
+            <p className="text-slate-300 leading-relaxed">
+              Desain bersih, nyaman dipandang, responsif untuk smartphone dan
+              komputer dengan nuansa profesional sekolah modern.
+            </p>
+          </div>
+
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6">
+            <div className="text-cyan-400 text-xl font-bold mb-3">
+              Akses Tepat Waktu
+            </div>
+            <p className="text-slate-300 leading-relaxed">
+              Soal otomatis aktif sesuai sesi ujian. Peserta tidak dapat membuka
+              link sebelum waktu dimulai.
+            </p>
+          </div>
+
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6">
+            <div className="text-yellow-400 text-xl font-bold mb-3">
+              Fokus Ujian
+            </div>
+            <p className="text-slate-300 leading-relaxed">
+              Sistem fullscreen membantu peserta tetap fokus selama mengerjakan
+              soal. Untuk penguncian penuh perangkat diperlukan aplikasi kiosk
+              browser tambahan pada Android atau PC.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-slate-800 mt-16 bg-slate-950">
+        <div className="max-w-7xl mx-auto px-5 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <div className="font-bold text-lg">
+              MTs Nurul Huda Pagedongan
+            </div>
+            <div className="text-slate-400 text-sm mt-1">
+              Ujian Madrasah Online Tahun Ajaran 2025 / 2026
+            </div>
+          </div>
+
+          <div className="text-slate-500 text-sm text-center md:text-right">
+            © 2026 Sistem Ujian Madrasah • Responsive Web App
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
